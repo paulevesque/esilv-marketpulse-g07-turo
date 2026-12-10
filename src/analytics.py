@@ -70,6 +70,9 @@ def calculate_daily_returns(prices):
 
 
 def calculate_max_close(prices):
+    if not prices:
+        raise ValueError("cannot find the max of an empty price series")
+
     max_close = prices[0]["close"]
 
     for row in prices:

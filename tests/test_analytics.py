@@ -100,3 +100,8 @@ def test_calculate_period_return_vide_leve_value_error():
 def test_calculate_max_close_nominal(prix_aapl):
     resultat = calculate_max_close(prix_aapl)
     assert resultat == 110.0
+
+
+def test_calculate_max_close_liste_vide():
+    with pytest.raises(ValueError):
+        calculate_max_close([])
