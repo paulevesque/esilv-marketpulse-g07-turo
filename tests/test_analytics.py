@@ -2,7 +2,7 @@ import pytest
 
 from analytics import (
     align_series,
-    calculate_average_close,
+    calculate_average,
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
@@ -51,13 +51,13 @@ def test_align_series_sans_date_commune():
 
 
 # 4. Cas d'erreur : une liste vide lève une ValueError
-def test_calculate_average_close_liste_vide():
+def test_calculate_average_liste_vide():
     with pytest.raises(ValueError):
-        calculate_average_close([])
+        calculate_average([], "close")
 
 
-def test_calculate_average_close_nominal(prix_aapl):
-    resultat = calculate_average_close(prix_aapl)
+def test_calculate_average_nominal(prix_aapl):
+    resultat = calculate_average(prix_aapl, "close")
     assert resultat == pytest.approx(105.0)
 
 
