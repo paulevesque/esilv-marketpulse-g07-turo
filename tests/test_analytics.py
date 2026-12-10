@@ -89,3 +89,8 @@ def test_calculate_daily_returns_valeurs_connues(prix_aapl):
 
 def test_calculate_daily_returns_un_seul_prix(prix_aapl):
     assert calculate_daily_returns(prix_aapl[:1]) == []
+
+
+def test_calculate_period_return_vide_leve_value_error():
+    with pytest.raises(ValueError):
+        calculate_period_return([])
