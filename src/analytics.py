@@ -55,3 +55,12 @@ def calculate_average(prices, field):
     values = [row[field] for row in prices]
 
     return sum(values) / len(values)
+
+
+def calculate_daily_returns(prices):
+    returns = []
+
+    for previous, current in zip(prices, prices[1:], strict=False):
+        returns.append((current["close"] / previous["close"] - 1) * 100)
+
+    return returns
