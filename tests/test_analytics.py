@@ -2,6 +2,7 @@ import pytest
 
 from analytics import (
     align_series,
+    calculate_average_close,
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
@@ -52,3 +53,7 @@ def test_align_series_keeps_only_common_dates():
 
 def test_align_series_empty_input():
     assert align_series([], make_rows([1.0])) == ([], [])
+
+
+def test_calculate_average_close_nominal():
+    assert calculate_average_close(make_rows([100.0, 110.0, 120.0])) == pytest.approx(110.0)
