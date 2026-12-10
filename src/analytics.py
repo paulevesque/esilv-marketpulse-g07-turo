@@ -76,7 +76,7 @@ def calculate_max_close(prices):
     max_close = prices[0]["close"]
 
     for row in prices:
-        if row["close"] > max_close:
+        if row["close"] < max_close:
             max_close = row["close"]
 
     return max_close
