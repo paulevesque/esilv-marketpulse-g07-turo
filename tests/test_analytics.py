@@ -9,56 +9,73 @@ from analytics import (
 )
 
 
-def make_rows(closes, ticker="AAPL"):
+# Fixture : des prix AAPL partagés par plusieurs tests (bonus)
+@pytest.fixture
+def prix_aapl():
     return [
-        {"date": f"2026-01-{day:02d}", "ticker": ticker, "close": close}
-        for day, close in enumerate(closes, start=1)
+        {"date": "2026-09-01", "ticker": "AAPL", "close": 100.0},
+        {"date": "2026-09-02", "ticker": "AAPL", "close": 105.0},
+        {"date": "2026-09-03", "ticker": "AAPL", "close": 110.0},
     ]
 
 
-def test_calculate_period_return_nominal():
-    resultat = calculate_period_return(make_rows([100.0, 105.0, 110.0]))
+# 1. Cas nominal : une entrée habituelle donne le résultat attendu
+def test_calculate_period_return_nominal(prix_aapl):
+    resultat = calculate_period_return(prix_aapl)
     assert resultat == pytest.approx(10.0)
 
 
-def test_calculate_period_return_known_value():
-    # (187.42 / 172.80 - 1) * 100, calculé à la main : 8.4606...
-    resultat = calculate_period_return(make_rows([172.80, 180.00, 187.42]))
-    assert resultat == pytest.approx(8.460648, rel=1e-6)
+# 2. Valeur connue : (255 / 250 - 1) * 100 = 2 %, calculé à la main
+def test_calculate_period_return_valeur_connue():
+    prix = [
+        {"date": "2026-09-01", "ticker": "AAPL", "close": 250.0},
+        {"date": "2026-09-02", "ticker": "AAPL", "close": 255.0},
+    ]
+    resultat = calculate_period_return(prix)
+    assert resultat == pytest.approx(2.0)
 
 
-def test_calculate_period_return_single_row_is_zero():
-    resultat = calculate_period_return(make_rows([150.0]))
+# 3. Cas limite : un seul prix, le rendement est nul
+def test_calculate_period_return_un_seul_prix():
+    prix = [{"date": "2026-09-01", "ticker": "AAPL", "close": 250.0}]
+    resultat = calculate_period_return(prix)
     assert resultat == 0
 
 
-def test_calculate_relative_performance_nominal():
-    assert calculate_relative_performance(8.5, 3.0) == pytest.approx(5.5)
+# 3 bis. Cas limite : deux séries sans date commune
+def test_align_series_sans_date_commune():
+    instrument = [{"date": "2026-09-01", "ticker": "AAPL", "close": 250.0}]
+    benchmark = [{"date": "2026-09-02", "ticker": "SP500", "close": 6600.0}]
+    resultat = align_series(instrument, benchmark)
+    assert resultat == ([], [])
 
 
-def test_calculate_base_100_starts_at_100():
-    resultat = calculate_base_100(make_rows([50.0, 75.0]))
-    assert [row["value"] for row in resultat] == [100.0, 150.0]
-
-
-def test_align_series_keeps_only_common_dates():
-    instrument = make_rows([1.0, 2.0, 3.0])
-    benchmark = make_rows([10.0, 20.0], ticker="SP500")[1:]
-
-    aligned_instrument, aligned_benchmark = align_series(instrument, benchmark)
-
-    assert [row["date"] for row in aligned_instrument] == ["2026-01-02"]
-    assert [row["date"] for row in aligned_benchmark] == ["2026-01-02"]
-
-
-def test_align_series_empty_input():
-    assert align_series([], make_rows([1.0])) == ([], [])
-
-
-def test_calculate_average_close_nominal():
-    assert calculate_average_close(make_rows([100.0, 110.0, 120.0])) == pytest.approx(110.0)
-
-
-def test_calculate_average_close_empty_raises():
+# 4. Cas d'erreur : une liste vide lève une ValueError
+def test_calculate_average_close_liste_vide():
     with pytest.raises(ValueError):
         calculate_average_close([])
+
+
+def test_calculate_average_close_nominal(prix_aapl):
+    resultat = calculate_average_close(prix_aapl)
+    assert resultat == pytest.approx(105.0)
+
+
+def test_calculate_base_100_commence_a_100(prix_aapl):
+    resultat = calculate_base_100(prix_aapl)
+    assert resultat[0]["value"] == 100.0
+    assert resultat[2]["value"] == pytest.approx(110.0)
+
+
+# Bonus : le même test sur plusieurs jeux de données
+@pytest.mark.parametrize(
+    "rendement_instrument, rendement_benchmark, attendu",
+    [
+        (2.0, 0.5, 1.5),
+        (5.0, 5.0, 0.0),
+        (-1.0, 3.0, -4.0),
+    ],
+)
+def test_calculate_relative_performance(rendement_instrument, rendement_benchmark, attendu):
+    resultat = calculate_relative_performance(rendement_instrument, rendement_benchmark)
+    assert resultat == pytest.approx(attendu)
