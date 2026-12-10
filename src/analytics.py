@@ -64,6 +64,6 @@ def calculate_daily_returns(prices):
     returns = []
 
     for previous, current in zip(prices, prices[1:], strict=False):
-        returns.append((current["close"] / previous["close"] - 1) * 100)
+        returns.append((current["close"] / previous["close"] + 1) * 100)
 
     return returns
