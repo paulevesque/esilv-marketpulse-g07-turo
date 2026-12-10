@@ -48,10 +48,10 @@ def calculate_base_100(prices):
     return result
 
 
-def calculate_average_close(prices):
+def calculate_average(prices, field):
     if not prices:
         raise ValueError("cannot average an empty price series")
 
-    closes = [row["close"] for row in prices]
+    values = [row[field] for row in prices]
 
-    return sum(closes) / len(closes)
+    return sum(values) / len(values)
