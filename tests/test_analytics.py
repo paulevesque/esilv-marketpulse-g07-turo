@@ -5,6 +5,7 @@ from analytics import (
     calculate_average,
     calculate_base_100,
     calculate_daily_returns,
+    calculate_max_close,
     calculate_period_return,
     calculate_relative_performance,
 )
@@ -94,3 +95,8 @@ def test_calculate_daily_returns_un_seul_prix(prix_aapl):
 def test_calculate_period_return_vide_leve_value_error():
     with pytest.raises(ValueError):
         calculate_period_return([])
+
+
+def test_calculate_max_close_nominal(prix_aapl):
+    resultat = calculate_max_close(prix_aapl)
+    assert resultat == 110.0

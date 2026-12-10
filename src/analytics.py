@@ -67,3 +67,13 @@ def calculate_daily_returns(prices):
         returns.append((current["close"] / previous["close"] - 1) * 100)
 
     return returns
+
+
+def calculate_max_close(prices):
+    max_close = prices[0]["close"]
+
+    for row in prices:
+        if row["close"] > max_close:
+            max_close = row["close"]
+
+    return max_close
