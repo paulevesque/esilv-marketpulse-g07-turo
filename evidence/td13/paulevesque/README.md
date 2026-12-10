@@ -4,6 +4,14 @@ La CI (`ci.yml` : lint puis test) et le tag automatique (`release.yml` + `script
 sont ceux mergés dans #27 à #29. J'ai protégé la branche `main` (pull request obligatoire,
 checks `lint` et `test` exigés), puis j'ai rejoué le scénario de validation avec mes propres PR.
 
+## 01_merge_blocked_pr44.png
+
+Pull Request #44 `fix: wrong result in max close` (scénario de validation, PR 4).
+
+- `lint` est vert, `test` est rouge (`calculate_max_close` cassé volontairement).
+- `lint` et `test` sont marqués **Required** par la protection de la branche `main`.
+- Aucun bouton de merge n'est proposé : le merge est bloqué et aucun tag n'est créé.
+
 ## Scénario de validation
 
 | # | PR | Titre | Résultat |
