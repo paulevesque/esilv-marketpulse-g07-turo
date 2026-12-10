@@ -11,9 +11,8 @@ fallback fixture. No Bloomberg terminal or Bloomberg API is queried, so
 running this module is not proof of live Bloomberg connectivity.
 """
 
-from pathlib import Path
 import json
-
+from pathlib import Path
 
 # Canonical MarketPulse ticker -> Bloomberg identifier.
 BLOOMBERG_IDENTIFIERS = {
@@ -84,9 +83,7 @@ def normalize_bloomberg_history(raw_data, canonical_ticker):
     observations = raw_data.get("observations", [])
 
     if not observations:
-        raise ValueError(
-            f"no observation for {raw_data.get('provider_identifier')}"
-        )
+        raise ValueError(f"no observation for {raw_data.get('provider_identifier')}")
 
     rows = []
 
@@ -101,8 +98,7 @@ def normalize_bloomberg_history(raw_data, canonical_ticker):
                 row[field] = convert(observation[source_key])
         except KeyError as error:
             raise ValueError(
-                f"missing field {error} in an observation of "
-                f"{raw_data.get('provider_identifier')}"
+                f"missing field {error} in an observation of {raw_data.get('provider_identifier')}"
             ) from error
 
         rows.append(row)

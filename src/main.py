@@ -1,7 +1,7 @@
-from pathlib import Path
 import csv
 import json
 import sys
+from pathlib import Path
 
 from analytics import (
     align_series,
@@ -9,7 +9,6 @@ from analytics import (
     calculate_period_return,
     calculate_relative_performance,
 )
-
 
 DATA_DIR = Path("data/sample")
 
@@ -78,7 +77,7 @@ def load_yahoo_prices(instrument, benchmark):
             period=LOOKBACK,
             interval=INTERVAL,
         )
-        for symbol, asset in zip(symbols, (instrument, benchmark))
+        for symbol, asset in zip(symbols, (instrument, benchmark), strict=True)
     )
 
 
@@ -115,10 +114,7 @@ def build_market_snapshot(provider=PROVIDER):
     or when the two series have no common date.
     """
     if provider not in PRICE_LOADERS:
-        raise ValueError(
-            f"Unknown provider: {provider} "
-            f"(use {', '.join(PRICE_LOADERS)})"
-        )
+        raise ValueError(f"Unknown provider: {provider} (use {', '.join(PRICE_LOADERS)})")
 
     provider_label = PROVIDER_LABELS[provider]
     access_mode = get_access_mode(provider)
@@ -137,9 +133,7 @@ def build_market_snapshot(provider=PROVIDER):
             benchmark,
         )
     except Exception as error:
-        raise ValueError(
-            f"{provider_label} retrieval failed: {error}"
-        ) from error
+        raise ValueError(f"{provider_label} retrieval failed: {error}") from error
 
     aligned_instrument, aligned_benchmark = align_series(
         instrument_prices,

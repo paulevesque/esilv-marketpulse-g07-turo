@@ -11,11 +11,10 @@ Run from the repository root:
 
 import sys
 
-from dash import Dash, dcc, html
 import plotly.graph_objects as go
+from dash import Dash, dcc, html
 
 from main import build_market_snapshot
-
 
 CARD_STYLE = {
     "border": "1px solid #d0d7de",
@@ -32,12 +31,8 @@ def build_context(snapshot):
     return html.Div(
         [
             html.P(f"Provider: {snapshot['provider']}"),
-            html.P(
-                f"Instrument: {instrument['ticker']} - {instrument['name']}"
-            ),
-            html.P(
-                f"Benchmark: {benchmark['ticker']} - {benchmark['name']}"
-            ),
+            html.P(f"Instrument: {instrument['ticker']} - {instrument['name']}"),
+            html.P(f"Benchmark: {benchmark['ticker']} - {benchmark['name']}"),
             html.P(f"Lookback: {snapshot['lookback']}"),
             html.P(f"Interval: {snapshot['interval']}"),
         ]
