@@ -3,3 +3,7 @@
 yfinance
 dash
 plotly
+
+# Developer tools (TD13 CI)
+pytest
+ruff
