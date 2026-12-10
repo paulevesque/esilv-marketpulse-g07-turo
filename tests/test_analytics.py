@@ -57,3 +57,8 @@ def test_align_series_empty_input():
 
 def test_calculate_average_close_nominal():
     assert calculate_average_close(make_rows([100.0, 110.0, 120.0])) == pytest.approx(110.0)
+
+
+def test_calculate_average_close_empty_raises():
+    with pytest.raises(ValueError):
+        calculate_average_close([])
