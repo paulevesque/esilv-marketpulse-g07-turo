@@ -39,3 +39,10 @@ faut tout l'historique. Lint et tests n'ont besoin que des fichiers du commit co
 d'écrire `needs: ci` : le tag n'est créé que si lint et tests sont verts sur `main`. Si `ci.yml`
 tournait séparément sur `main`, ce serait un autre workflow : `release.yml` ne pourrait pas attendre
 son résultat, et la CI tournerait deux fois.
+
+## Captures d'écran
+
+- `01_tags.png` : Code → Tags, tous les tags créés par le pipeline (`1.1.2` est le premier sans `v`).
+- `02_release_run_pr37.png` : run Release du merge de #37, `ci / lint` → `ci / test` → `version` → `tag`.
+- `03_ci_failed_pr39.png` : CI de #39, `lint` vert et `test` rouge.
+- `04_pr39_closed.png` : #39 fermée sans merge, aucun tag créé.
