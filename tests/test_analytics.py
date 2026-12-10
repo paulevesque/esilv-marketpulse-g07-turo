@@ -4,6 +4,7 @@ from analytics import (
     align_series,
     calculate_average,
     calculate_base_100,
+    calculate_daily_returns,
     calculate_period_return,
     calculate_relative_performance,
 )
@@ -79,3 +80,12 @@ def test_calculate_base_100_commence_a_100(prix_aapl):
 def test_calculate_relative_performance(rendement_instrument, rendement_benchmark, attendu):
     resultat = calculate_relative_performance(rendement_instrument, rendement_benchmark)
     assert resultat == pytest.approx(attendu)
+
+
+def test_calculate_daily_returns_valeurs_connues(prix_aapl):
+    resultat = calculate_daily_returns(prix_aapl)
+    assert resultat == pytest.approx([5.0, 100 * (110 / 105 - 1)])
+
+
+def test_calculate_daily_returns_un_seul_prix(prix_aapl):
+    assert calculate_daily_returns(prix_aapl[:1]) == []
