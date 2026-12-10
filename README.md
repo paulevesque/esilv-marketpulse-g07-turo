@@ -608,3 +608,22 @@ This README intentionally does not display CI, security, release or license badg
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+## Continuous integration
+
+Two GitHub Actions workflows protect the project:
+
+- `.github/workflows/ci.yml` runs on every pull request and branch push:
+  `lint` (ruff check + ruff format --check), then `test` (pytest), only if lint is green.
+- `.github/workflows/release.yml` runs on every merge into `main`: it reruns the CI,
+  then `scripts/next_version.sh` computes the next SemVer tag from the Conventional Commits
+  since the last tag (`feat:` → MINOR, `fix:` → PATCH, `!` or `BREAKING CHANGE` → MAJOR,
+  anything else → no tag) and pushes an annotated tag.
+
+Run the same checks locally before pushing:
+
+```bash
+pip install -r requirements.txt
+ruff check . && ruff format --check .
+pytest -q
+```
